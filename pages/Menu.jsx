@@ -1,6 +1,7 @@
 import { useParams, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import FoodCard from "../components/FoodCard";
+import FoodDetailModal from "../components/FoodDetailModal";
 import { restaurants, foodItems } from "../data/foodData";
 import { useState } from "react";
 
@@ -13,17 +14,25 @@ function Menu() {
 
   const [category, setCategory] = useState("All");
   const [sortBy, setSortBy] = useState("default");
+  const [selectedItem, setSelectedItem] = useState(null); // for detail modal
 
   const categories = ["All", ...new Set(menuItems.map((item) => item.category))];
 
-  let filteredItems = category === "All"
-    ? menuItems
-    : menuItems.filter((item) => item.category === category);
+  let filteredItems =
+    category === "All"
+      ? menuItems
+      : menuItems.filter((item) => item.category === category);
 
-  if (sortBy === "price-asc") filteredItems = [...filteredItems].sort((a, b) => a.price - b.price);
-  if (sortBy === "price-desc") filteredItems = [...filteredItems].sort((a, b) => b.price - a.price);
-  if (sortBy === "rating") filteredItems = [...filteredItems].sort((a, b) => b.rating - a.rating);
-  if (sortBy === "trending") filteredItems = [...filteredItems].sort((a, b) => (b.trending ? 1 : 0) - (a.trending ? 1 : 0));
+  if (sortBy === "price-asc")
+    filteredItems = [...filteredItems].sort((a, b) => a.price - b.price);
+  if (sortBy === "price-desc")
+    filteredItems = [...filteredItems].sort((a, b) => b.price - a.price);
+  if (sortBy === "rating")
+    filteredItems = [...filteredItems].sort((a, b) => b.rating - a.rating);
+  if (sortBy === "trending")
+    filteredItems = [...filteredItems].sort(
+      (a, b) => (b.trending ? 1 : 0) - (a.trending ? 1 : 0)
+    );
 
   if (!restaurant) {
     return (
@@ -33,7 +42,9 @@ function Menu() {
           <div className="empty-state">
             <span className="empty-state__icon">🏪</span>
             <h3>Restaurant not found</h3>
-            <button className="btn-primary" onClick={() => navigate("/home")}>Back to Home</button>
+            <button className="btn-primary" onClick={() => navigate("/home")}>
+              Back to Home
+            </button>
           </div>
         </main>
       </>
@@ -47,16 +58,26 @@ function Menu() {
       <Navbar />
 
       <main className="page-container">
-        <button className="back-btn" onClick={() => navigate("/home")} aria-label="Back to home">
+        <button
+          className="back-btn"
+          onClick={() => navigate("/home")}
+          aria-label="Back to home"
+        >
           ← Back to Outlets
         </button>
 
         {/* Restaurant Banner */}
         <section className="restaurant-banner">
-          <div className="banner-image" aria-hidden="true">{restaurant.image}</div>
+          <div className="banner-image" aria-hidden="true">
+            {restaurant.image}
+          </div>
           <div className="banner-info">
             <div>
-              {restaurant.badge && <span className="restaurant-badge restaurant-badge--lg">{restaurant.badge}</span>}
+              {restaurant.badge && (
+                <span className="restaurant-badge restaurant-badge--lg">
+                  {restaurant.badge}
+                </span>
+              )}
               <h1>{restaurant.name}</h1>
               <p>{restaurant.description}</p>
             </div>
@@ -97,7 +118,11 @@ function Menu() {
 
         {/* Controls */}
         <div className="menu-controls">
-          <div className="category-container" role="group" aria-label="Filter by category">
+          <div
+            className="category-container"
+            role="group"
+            aria-label="Filter by category"
+          >
             {categories.map((item) => (
               <button
                 key={item}
@@ -123,13 +148,25 @@ function Menu() {
           </select>
         </div>
 
-        {/* Food Grid */}
+        {/* Food Grid — clicking the card info area opens the detail modal */}
         <div className="food-grid">
           {filteredItems.map((item) => (
-            <FoodCard key={item.id} item={item} />
+            <FoodCard
+              key={item.id}
+              item={item}
+              onViewDetails={() => setSelectedItem(item)}
+            />
           ))}
         </div>
       </main>
+
+      {/* Food Detail Modal */}
+      {selectedItem && (
+        <FoodDetailModal
+          item={selectedItem}
+          onClose={() => setSelectedItem(null)}
+        />
+      )}
     </>
   );
 }

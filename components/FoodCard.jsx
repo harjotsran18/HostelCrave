@@ -16,23 +16,50 @@ function StarRating({ rating }) {
   );
 }
 
-function FoodCard({ item }) {
+/**
+ * FoodCard component
+ * @param {object} item - food item data
+ * @param {function} onViewDetails - optional callback to open the detail modal
+ */
+function FoodCard({ item, onViewDetails }) {
   const { addToCart } = useContext(AppContext);
 
   return (
     <div className="food-card">
-      <div className="food-image">
+      {/* Clickable image area → opens detail modal */}
+      <div
+        className="food-image food-image--clickable"
+        onClick={onViewDetails}
+        role={onViewDetails ? "button" : undefined}
+        tabIndex={onViewDetails ? 0 : undefined}
+        onKeyPress={onViewDetails ? (e) => e.key === "Enter" && onViewDetails() : undefined}
+        aria-label={onViewDetails ? `View details for ${item.name}` : undefined}
+      >
         {item.image}
-        {item.trending && <span className="trending-badge">🔥 Trending</span>}
+        {item.trending && (
+          <span className="trending-badge">🔥 Trending</span>
+        )}
+        {onViewDetails && (
+          <span className="view-details-hint" aria-hidden="true">
+            👁 Details
+          </span>
+        )}
       </div>
 
       <div className="food-content">
         <div className="food-title">
-          <h3>{item.name}</h3>
+          <h3
+            className={onViewDetails ? "food-name-link" : ""}
+            onClick={onViewDetails}
+            role={onViewDetails ? "button" : undefined}
+            tabIndex={-1}
+          >
+            {item.name}
+          </h3>
           <span
             className={item.veg ? "veg-dot" : "nonveg-dot"}
             title={item.veg ? "Vegetarian" : "Non-vegetarian"}
-          ></span>
+          />
         </div>
 
         <StarRating rating={item.rating} />
