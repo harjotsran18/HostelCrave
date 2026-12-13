@@ -1,0 +1,82 @@
+[
+  {
+    "id": "lapinoz",
+    "name": "La Pino'z Pizza",
+    "image": "🍕",
+    "description": "Pizza, garlic bread and fast food",
+    "rating": 4.4,
+    "time": "25-35 min",
+    "badge": "🔥 Popular",
+    "cuisine": "Italian"
+  },
+  {
+    "id": "chai-nagri",
+    "name": "Chai Nagri",
+    "image": "☕",
+    "description": "Tea, coffee and snacks",
+    "rating": 4.3,
+    "time": "15-25 min",
+    "badge": "⚡ Fast",
+    "cuisine": "Beverages"
+  },
+  {
+    "id": "south-circle",
+    "name": "South Circle",
+    "image": "🍛",
+    "description": "South Indian and quick meals",
+    "rating": 4.2,
+    "time": "20-30 min",
+    "badge": "",
+    "cuisine": "South Indian"
+  },
+  {
+    "id": "house-kulcha",
+    "name": "House of Kulcha",
+    "image": "🫓",
+    "description": "Kulcha and Punjabi food",
+    "rating": 4.5,
+    "time": "20-30 min",
+    "badge": "⭐ Top Rated",
+    "cuisine": "Punjabi"
+  },
+  {
+    "id": "indian-chaat",
+    "name": "Indian Chaat Bhandar",
+    "image": "🥙",
+    "description": "Chaat and street food",
+    "rating": 4.1,
+    "time": "15-25 min",
+    "badge": "",
+    "cuisine": "Street Food"
+  },
+  {
+    "id": "boys-tuck-shop",
+    "name": "Boys Hostel Tuck Shop",
+    "image": "🥤",
+    "description": "Snacks and beverages",
+    "rating": 4.0,
+    "time": "10-20 min",
+    "badge": "⚡ Fast",
+    "cuisine": "Snacks"
+  },
+  {
+    "id": "china-box",
+    "name": "China Box",
+    "image": "🍜",
+    "description": "Chinese food and noodles",
+    "rating": 4.3,
+    "time": "20-30 min",
+    "badge": "🔥 Popular",
+    "cuisine": "Chinese"
+  },
+  {
+    "id": "grab-n-go",
+    "name": "Grab N Go",
+    "image": "🥪",
+    "description": "Quick snacks and meals",
+    "rating": 4.2,
+    "time": "15-25 min",
+    "badge": "",
+    "cuisine": "Fast Food"
+  }
+]
